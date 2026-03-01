@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AdiCare Hospital — Care Beyond Boundaries</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1456f5;
+  --blue-dark:#0e3db8;
+  --blue-light:#4f7dff;
+  --cyan:#06c0d4;
+  --cyan-light:#2ddff5;
+  --violet:#7c3aed;
+  --pink:#e8447a;
+  --amber:#f59e0b;
+  --green:#10b981;
+  --red:#ef4444;
+  --white:#fff;
+  --navy:#070f26;
+  --dark:#0d1b3e;
+  --slate:#475569;
+  --muted:#94a3b8;
+  --border:#e0e7ff;
+  --light:#f1f5ff;
+  --cream:#f8faff;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:var(--navy);overflow-x:hidden;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:#f0f4ff;}
+::-webkit-scrollbar-thumb{background:var(--blue);border-radius:3px;}
+
+/* ═══ ANIMATED PLUS BACKGROUND ═══ */
+.plus-canvas{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.plus-sym{position:absolute;opacity:0;animation:plusFloat linear infinite;}
+.plus-sym svg{display:block;}
+@keyframes plusFloat{
+  0%{opacity:0;transform:translateY(0) rotate(0deg) scale(0.8);}
+  10%{opacity:var(--max-op);}
+  80%{opacity:var(--max-op);}
+  100%{opacity:0;transform:translateY(-120px) rotate(25deg) scale(1.1);}
+}
+
+/* ═══ TOP BAR ═══ */
+.topbar{background:linear-gradient(90deg,var(--blue-dark),var(--violet));padding:8px 40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;position:relative;z-index:100;}
+.topbar span{color:rgba(255,255,255,0.82);font-size:12.5px;display:flex;align-items:center;gap:6px;}
+.topbar-left{display:flex;gap:22px;flex-wrap:wrap;}
+.topbar-right{display:flex;align-items:center;gap:14px;}
+.topbar-right a{color:rgba(255,255,255,0.75);text-decoration:none;font-size:12.5px;transition:color .2s;}
+.topbar-right a:hover{color:white;}
+.em-pill{background:var(--red);color:white;padding:4px 14px;border-radius:20px;font-weight:700;font-size:12px;animation:epulse 2s infinite;cursor:pointer;}
+@keyframes epulse{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.5)}50%{box-shadow:0 0 0 8px rgba(239,68,68,0)}}
+
+/* ═══ NAV ═══ */
+nav{background:rgba(255,255,255,0.96);backdrop-filter:blur(16px);padding:0 40px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:999;border-bottom:1.5px solid var(--border);box-shadow:0 4px 30px rgba(20,86,245,0.08);}
+.logo-wrap{display:flex;align-items:center;gap:12px;padding:13px 0;cursor:pointer;text-decoration:none;}
+.logo-mark{width:48px;height:48px;flex-shrink:0;}
+.logo-text h1{font-family:'Sora',sans-serif;font-size:24px;font-weight:800;background:linear-gradient(135deg,var(--blue),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;}
+.logo-text .tag{font-size:10px;font-weight:600;color:var(--cyan);letter-spacing:2.5px;text-transform:uppercase;margin-top:2px;}
+.nav-links{display:flex;align-items:center;gap:2px;}
+.nav-links a{color:var(--slate);text-decoration:none;font-size:13.5px;font-weight:500;padding:9px 13px;border-radius:9px;transition:all .2s;display:flex;align-items:center;gap:5px;position:relative;}
+.nav-links a:hover,.nav-links a.active{color:var(--blue);background:var(--light);}
+.nav-links a .dot{width:5px;height:5px;border-radius:50%;background:var(--cyan);position:absolute;bottom:5px;left:50%;transform:translateX(-50%);opacity:0;transition:opacity .2s;}
+.nav-links a.active .dot{opacity:1;}
+.nav-cta{background:linear-gradient(135deg,var(--blue),var(--violet));color:white;padding:10px 22px;border-radius:10px;font-weight:700;font-size:13.5px;cursor:pointer;border:none;transition:all .25s;margin-left:10px;font-family:'Plus Jakarta Sans',sans-serif;}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(20,86,245,0.4);}
+
+/* ═══ PAGE SYSTEM ═══ */
+.page{display:none;position:relative;z-index:1;animation:pgIn .35s cubic-bezier(.4,0,.2,1);}
+.page.active{display:block;}
+@keyframes pgIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══ PROGRESS INDICATOR ═══ */
+#progress-bar{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--violet));z-index:9999;transition:width .3s ease;border-radius:0 2px 2px 0;}
+
+/* ═══ PAGE NAV INDICATOR ═══ */
+.page-indicator{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:900;display:flex;flex-direction:column;gap:10px;}
+.pi-dot{width:10px;height:10px;border-radius:50%;background:rgba(20,86,245,0.2);border:2px solid rgba(20,86,245,0.3);cursor:pointer;transition:all .3s;position:relative;}
+.pi-dot.active{background:var(--blue);border-color:var(--blue);transform:scale(1.3);}
+.pi-dot:hover{background:var(--blue-light);border-color:var(--blue);}
+.pi-dot::after{content:attr(data-label);position:absolute;right:18px;top:50%;transform:translateY(-50%);background:var(--navy);color:white;font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;}
+.pi-dot:hover::after{opacity:1;}
+
+/* ═══ HERO ═══ */
+.hero{min-height:90vh;background:linear-gradient(135deg,var(--navy) 0%,var(--dark) 55%,#0a1560 100%);display:flex;align-items:center;position:relative;overflow:hidden;padding:70px 40px;}
+.hero-glow{position:absolute;border-radius:50%;pointer-events:none;}
+.hero-glow.g1{width:700px;height:700px;right:-200px;top:-200px;background:radial-gradient(circle,rgba(20,86,245,0.25) 0%,transparent 70%);}
+.hero-glow.g2{width:500px;height:500px;left:50%;bottom:-150px;background:radial-gradient(circle,rgba(124,58,237,0.2) 0%,transparent 70%);}
+.hero-glow.g3{width:300px;height:300px;left:10%;top:20%;background:radial-gradient(circle,rgba(6,192,212,0.15) 0%,transparent 70%);}
+.hero-content{max-width:620px;position:relative;z-index:2;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(79,125,255,0.4);background:rgba(79,125,255,0.1);color:#90b4ff;padding:7px 18px;border-radius:30px;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:26px;backdrop-filter:blur(8px);}
+.badge-dot{width:7px;height:7px;background:var(--cyan);border-radius:50%;animation:epulse 1.8s infinite;}
+.hero h2{font-family:'Sora',sans-serif;font-size:60px;color:white;line-height:1.1;margin-bottom:20px;font-weight:800;}
+.hero h2 .grad{background:linear-gradient(135deg,var(--cyan-light),var(--blue-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero h2 .amb{background:linear-gradient(135deg,var(--amber),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero .sub{color:rgba(255,255,255,0.6);font-size:16.5px;line-height:1.75;margin-bottom:38px;font-weight:300;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-p{background:linear-gradient(135deg,var(--blue),var(--violet));color:white;padding:14px 34px;border-radius:12px;font-weight:700;font-size:15px;border:none;cursor:pointer;transition:all .25s;font-family:'Plus Jakarta Sans',sans-serif;}
+.btn-p:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(20,86,245,0.5);}
+.btn-s{background:rgba(255,255,255,0.07);color:white;padding:14px 34px;border-radius:12px;font-weight:600;font-size:15px;border:1.5px solid rgba(255,255,255,0.2);cursor:pointer;transition:all .25s;font-family:'Plus Jakarta Sans',sans-serif;}
+.btn-s:hover{border-color:rgba(255,255,255,0.55);background:rgba(255,255,255,0.12);}
+/* hero right visual */
+.hero-visual{position:absolute;right:5%;top:50%;transform:translateY(-50%);z-index:1;display:flex;flex-direction:column;gap:16px;}
+.hv-card{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);backdrop-filter:blur(12px);border-radius:16px;padding:18px 22px;min-width:200px;animation:hvFloat 4s ease-in-out infinite;}
+.hv-card:nth-child(2){animation-delay:1.3s;}
+.hv-card:nth-child(3){animation-delay:2.6s;}
+@keyframes hvFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hv-card .hv-top{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.hv-card .hv-ico{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.hv-card .hv-ico.blue{background:rgba(20,86,245,0.3);}
+.hv-card .hv-ico.green{background:rgba(16,185,129,0.3);}
+.hv-card .hv-ico.amber{background:rgba(245,158,11,0.3);}
+.hv-card h4{color:white;font-size:13px;font-weight:600;}
+.hv-card p{color:rgba(255,255,255,0.5);font-size:11.5px;}
+.hv-num{font-family:'Sora',sans-serif;font-size:22px;font-weight:800;background:linear-gradient(135deg,var(--cyan-light),var(--blue-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+/* ═══ QUICK BAR ═══ */
+.quickbar{background:white;border-bottom:1.5px solid var(--border);position:relative;z-index:10;}
+.quickbar-inner{max-width:1200px;margin:0 auto;display:flex;overflow-x:auto;padding:0 40px;}
+.qb-btn{flex-shrink:0;padding:16px 22px;font-size:13px;font-weight:600;color:var(--slate);border:none;background:none;cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;display:flex;align-items:center;gap:7px;white-space:nowrap;font-family:'Plus Jakarta Sans',sans-serif;}
+.qb-btn:hover,.qb-btn.qb-active{color:var(--blue);border-bottom-color:var(--blue);}
+
+/* ═══ TICKER ═══ */
+.ticker{background:linear-gradient(90deg,var(--blue-dark),var(--blue),var(--violet));padding:10px 0;overflow:hidden;position:relative;z-index:10;}
+.ticker-inner{display:flex;gap:80px;animation:tick 40s linear infinite;white-space:nowrap;}
+.ti{color:rgba(255,255,255,0.88);font-size:13px;font-weight:500;display:flex;align-items:center;gap:10px;}
+.ti-dot{width:6px;height:6px;background:var(--cyan-light);border-radius:50%;flex-shrink:0;}
+@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ═══ SECTION ═══ */
+.section{padding:80px 40px;max-width:1200px;margin:0 auto;}
+.sh{margin-bottom:52px;}
+.sh.center{text-align:center;}
+.sh .label{font-size:11.5px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;background:linear-gradient(135deg,var(--blue),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.sh h2{font-family:'Sora',sans-serif;font-size:40px;font-weight:800;line-height:1.2;color:var(--navy);}
+.sh h2 em{font-style:normal;background:linear-gradient(135deg,var(--blue),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.sh p{color:var(--slate);font-size:15.5px;margin-top:10px;line-height:1.65;}
+.sh.center p{max-width:520px;margin-left:auto;margin-right:auto;}
+
+/* ═══ GRIDS ═══ */
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;}
+@media(max-width:768px){.g2{grid-template-columns:1fr;}.hero h2{font-size:36px;}.hero{padding:50px 20px;}.section,.quickbar-inner{padding-left:20px;padding-right:20px;}.nav-links{display:none;}.topbar{padding:8px 20px;}}
+
+/* ═══ SERVICE CARDS ═══ */
+.svc-card{background:white;border-radius:20px;padding:30px;border:1.5px solid var(--border);transition:all .3s;cursor:pointer;position:relative;overflow:hidden;}
+.svc-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(20,86,245,0.03),rgba(124,58,237,0.03));opacity:0;transition:opacity .3s;}
+.svc-card:hover::before{opacity:1;}
+.svc-card:hover{border-color:var(--blue);transform:translateY(-6px);box-shadow:0 20px 50px rgba(20,86,245,0.12);}
+.svc-ico{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:18px;position:relative;}
+.svc-ico.b{background:linear-gradient(135deg,#dbeafe,#bfdbfe);}
+.svc-ico.v{background:linear-gradient(135deg,#ede9fe,#ddd6fe);}
+.svc-ico.c{background:linear-gradient(135deg,#cffafe,#a5f3fc);}
+.svc-ico.g{background:linear-gradient(135deg,#d1fae5,#a7f3d0);}
+.svc-ico.p{background:linear-gradient(135deg,#fce7f3,#fbcfe8);}
+.svc-ico.a{background:linear-gradient(135deg,#fef3c7,#fde68a);}
+.svc-card h3{font-size:17px;font-weight:700;margin-bottom:8px;color:var(--navy);}
+.svc-card p{color:var(--slate);font-size:13.5px;line-height:1.65;}
+.svc-tag{display:inline-flex;align-items:center;gap:5px;margin-top:14px;font-size:11.5px;font-weight:700;padding:4px 12px;border-radius:20px;}
+.svc-tag.blue{background:#eff6ff;color:var(--blue);}
+.svc-tag.red{background:#fef2f2;color:var(--red);}
+.svc-tag.green{background:#f0fdf4;color:var(--green);}
+.svc-tag.amber{background:#fffbeb;color:var(--amber);}
+.svc-card .arr{position:absolute;bottom:24px;right:24px;width:32px;height:32px;background:var(--light);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .3s;opacity:0;}
+.svc-card:hover .arr{opacity:1;background:var(--blue);color:white;}
+
+/* ═══ DEPT CARDS ═══ */
+.dept-card{background:white;border-radius:18px;overflow:hidden;border:1.5px solid var(--border);transition:all .3s;}
+.dept-card:hover{transform:translateY(-5px);border-color:var(--blue);box-shadow:0 20px 45px rgba(20,86,245,0.1);}
+.dept-top{padding:26px 26px 16px;}
+.dept-ico{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px;}
+.dept-card h3{font-size:16px;font-weight:700;margin-bottom:6px;}
+.dept-card p{color:var(--slate);font-size:13px;line-height:1.55;}
+.dept-footer{padding:14px 26px;background:var(--light);border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);}
+.dept-footer button{background:linear-gradient(135deg,var(--blue),var(--blue-light));color:white;padding:6px 16px;border:none;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif;}
+.dept-footer button:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(20,86,245,0.35);}
+
+/* ═══ DOCTOR CARDS ═══ */
+.doc-card{background:white;border-radius:20px;overflow:hidden;border:1.5px solid var(--border);transition:all .3s;}
+.doc-card:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(0,0,0,0.1);border-color:var(--blue-light);}
+.doc-av{height:200px;display:flex;align-items:center;justify-content:center;font-size:78px;position:relative;}
+.da1{background:linear-gradient(145deg,#dbeafe,#bfdbfe);}
+.da2{background:linear-gradient(145deg,#ede9fe,#ddd6fe);}
+.da3{background:linear-gradient(145deg,#cffafe,#a5f3fc);}
+.da4{background:linear-gradient(145deg,#fce7f3,#fbcfe8);}
+.da5{background:linear-gradient(145deg,#d1fae5,#a7f3d0);}
+.da6{background:linear-gradient(145deg,#fef3c7,#fde68a);}
+.av-badge{position:absolute;top:12px;right:12px;padding:5px 13px;border-radius:20px;font-size:11px;font-weight:700;}
+.av-yes{background:rgba(16,185,129,0.15);color:#059669;border:1px solid rgba(16,185,129,0.3);}
+.av-no{background:rgba(239,68,68,0.1);color:var(--red);border:1px solid rgba(239,68,68,0.2);}
+.av-soon{background:rgba(245,158,11,0.12);color:#d97706;border:1px solid rgba(245,158,11,0.25);}
+.doc-info{padding:22px;}
+.doc-info h3{font-size:17px;font-weight:700;margin-bottom:3px;}
+.doc-spec{background:linear-gradient(135deg,var(--blue),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-size:13px;font-weight:600;}
+.doc-exp{color:var(--muted);font-size:12.5px;margin-top:5px;}
+.doc-rating{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12.5px;color:var(--slate);}
+.stars{color:var(--amber);}
+.doc-btns{display:flex;gap:8px;margin-top:16px;}
+.dbtn{flex:1;padding:9px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif;}
+.dbtn-p{background:linear-gradient(135deg,var(--blue),var(--blue-light));color:white;}
+.dbtn-p:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(20,86,245,0.35);}
+.dbtn-s{background:var(--light);color:var(--blue);}
+.dbtn-s:hover{background:#dbeafe;}
+
+/* ═══ QUEUE ═══ */
+.qsec{background:linear-gradient(135deg,#050d24,#0a1560,#12044a);padding:80px 40px;position:relative;overflow:hidden;}
+.qsec::before{content:'';position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(20,86,245,0.2) 0%,transparent 70%);right:-200px;top:-200px;pointer-events:none;}
+.qsec::after{content:'';position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,0.15) 0%,transparent 70%);left:-100px;bottom:-100px;pointer-events:none;}
+.q-inner{max-width:1200px;margin:0 auto;position:relative;z-index:2;}
+.q-hdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:40px;flex-wrap:wrap;gap:16px;}
+.q-hdr h2{font-family:'Sora',sans-serif;font-size:36px;color:white;font-weight:800;}
+.q-hdr p{color:rgba(255,255,255,0.5);margin-top:6px;font-size:14px;}
+.live-badge{display:flex;align-items:center;gap:8px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.3);color:#34d399;padding:8px 18px;border-radius:20px;font-size:13px;font-weight:600;}
+.ld{width:8px;height:8px;background:#34d399;border-radius:50%;animation:epulse 1.5s infinite;}
+.qg{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-bottom:32px;}
+.qc{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:22px;backdrop-filter:blur(12px);transition:all .3s;}
+.qc:hover{background:rgba(255,255,255,0.08);border-color:rgba(79,125,255,0.3);}
+.qc-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+.qc-hdr h3{color:white;font-size:15px;font-weight:700;}
+.qs{padding:4px 12px;border-radius:12px;font-size:11px;font-weight:700;}
+.qs-busy{background:rgba(239,68,68,0.2);color:#fca5a5;}
+.qs-mod{background:rgba(245,158,11,0.2);color:#fcd34d;}
+.qs-free{background:rgba(16,185,129,0.2);color:#6ee7b7;}
+.qi-list{display:flex;flex-direction:column;gap:9px;}
+.qi{background:rgba(255,255,255,0.04);border-radius:10px;padding:10px 13px;display:flex;align-items:center;gap:12px;transition:background .2s;}
+.qi:hover{background:rgba(255,255,255,0.07);}
+.qn{width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:white;flex-shrink:0;}
+.qn.now{background:linear-gradient(135deg,var(--blue),var(--cyan));color:white;}
+.qd{flex:1;}
+.qd span{display:block;font-size:12.5px;}
+.qd span:first-child{color:rgba(255,255,255,0.85);font-weight:500;}
+.qd span:last-child{color:rgba(255,255,255,0.38);font-size:11px;margin-top:1px;}
+.qw{font-size:11.5px;color:#fcd34d;white-space:nowrap;}
+.q-acts{display:flex;gap:12px;flex-wrap:wrap;}
+.qa{flex:1;min-width:180px;padding:13px 18px;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;border:none;transition:all .25s;font-family:'Plus Jakarta Sans',sans-serif;}
+.qa-p{background:linear-gradient(135deg,var(--blue),var(--violet));color:white;}
+.qa-p:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(20,86,245,0.45);}
+.qa-o{background:rgba(255,255,255,0.06);color:white;border:1.5px solid rgba(255,255,255,0.18);}
+.qa-o:hover{background:rgba(255,255,255,0.11);border-color:rgba(255,255,255,0.45);}
+
+/* ═══ FORM ═══ */
+.form-box{background:white;border-radius:22px;padding:40px;box-shadow:0 8px 40px rgba(20,86,245,0.1);border:1.5px solid var(--border);}
+.form-box h3{font-family:'Sora',sans-serif;font-size:26px;font-weight:800;margin-bottom:6px;}
+.form-box .fdesc{color:var(--slate);font-size:14px;margin-bottom:26px;}
+.fg{margin-bottom:16px;}
+.fg label{display:block;font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:5px;letter-spacing:.3px;}
+.fg input,.fg select,.fg textarea{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:10px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;outline:none;background:var(--cream);transition:all .2s;color:var(--navy);}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--blue);background:white;box-shadow:0 0 0 3px rgba(20,86,245,0.08);}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.sbtn{width:100%;padding:14px;background:linear-gradient(135deg,var(--blue),var(--violet));color:white;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;margin-top:6px;transition:all .25s;font-family:'Plus Jakarta Sans',sans-serif;}
+.sbtn:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(20,86,245,0.4);}
+.info-stack{display:flex;flex-direction:column;gap:14px;}
+.ic{background:white;border-radius:14px;padding:18px;display:flex;gap:14px;border:1.5px solid var(--border);transition:all .2s;}
+.ic:hover{border-color:var(--blue);box-shadow:0 6px 20px rgba(20,86,245,0.08);}
+.ic-ico{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.ic-ico.b{background:linear-gradient(135deg,#dbeafe,#bfdbfe);}
+.ic-ico.g{background:linear-gradient(135deg,#d1fae5,#a7f3d0);}
+.ic-ico.y{background:linear-gradient(135deg,#fef3c7,#fde68a);}
+.ic-ico.v{background:linear-gradient(135deg,#ede9fe,#ddd6fe);}
+.ic-ico.r{background:linear-gradient(135deg,#fef2f2,#fecaca);}
+.ic h4{font-size:14px;font-weight:700;margin-bottom:3px;}
+.ic p{color:var(--slate);font-size:13px;line-height:1.5;}
+.hours-card{background:white;border-radius:14px;padding:22px;border:1.5px solid var(--border);margin-top:14px;}
+.hours-card h4{font-size:15px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.hr{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border);font-size:13.5px;}
+.hr:last-child{border:none;}
+.hr span:first-child{color:var(--slate);}
+.hr span:last-child{font-weight:700;color:var(--blue);}
+.hr.closed span:last-child{color:var(--red);}
+
+/* ═══ PHARMACY ═══ */
+.ph-card{background:white;border-radius:18px;padding:26px;border:1.5px solid var(--border);transition:all .3s;}
+.ph-card:hover{border-color:var(--blue);transform:translateY(-5px);box-shadow:0 18px 40px rgba(20,86,245,0.1);}
+.ph-ico{font-size:36px;margin-bottom:14px;}
+.ph-card h3{font-size:16px;font-weight:700;margin-bottom:8px;}
+.ph-card p{color:var(--slate);font-size:13.5px;line-height:1.55;}
+.ph-time{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:12.5px;font-weight:700;}
+.ph-time.open{color:var(--green);}
+.ph-time.hours{color:var(--blue);}
+.ph-badge{background:linear-gradient(135deg,var(--blue),var(--cyan));color:white;font-size:10.5px;padding:2px 9px;border-radius:10px;margin-left:6px;}
+
+/* ═══ LAB ═══ */
+.lab-search-box{background:white;border-radius:18px;padding:28px;box-shadow:0 4px 24px rgba(20,86,245,0.08);margin-bottom:28px;border:1.5px solid var(--border);}
+.lab-search-box h3{font-size:18px;font-weight:700;margin-bottom:16px;}
+.lfields{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;}
+.lfields .fg{flex:1;min-width:170px;margin:0;}
+.lfields button{padding:11px 26px;background:linear-gradient(135deg,var(--blue),var(--violet));color:white;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;height:43px;font-family:'Plus Jakarta Sans',sans-serif;}
+.lfields button:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(20,86,245,0.35);}
+.lab-tbl{background:white;border-radius:16px;overflow:hidden;border:1.5px solid var(--border);}
+.lab-tbl table{width:100%;border-collapse:collapse;}
+.lab-tbl th{background:linear-gradient(135deg,var(--blue-dark),var(--blue));color:white;padding:13px 18px;text-align:left;font-size:13px;font-weight:700;}
+.lab-tbl td{padding:12px 18px;border-bottom:1px solid var(--border);font-size:13.5px;}
+.lab-tbl tr:last-child td{border:none;}
+.lab-tbl tr:hover td{background:var(--light);}
+.lp{padding:3px 10px;border-radius:10px;font-size:11px;font-weight:700;}
+.lp-n{background:#d1fae5;color:#065f46;}
+.lp-l{background:#fef3c7;color:#92400e;}
+.lp-h{background:#fee2e2;color:#991b1b;}
+.lab-acts{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;}
+.lbtn{padding:11px 24px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif;}
+.lbtn-p{background:linear-gradient(135deg,var(--blue),var(--violet));color:white;border:none;}
+.lbtn-p:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(20,86,245,0.35);}
+.lbtn-s{background:white;color:var(--navy);border:1.5px solid var(--border);}
+.lbtn-s:hover{border-color:var(--blue);color:var(--blue);}
+
+/* ═══ PORTAL ═══ */
+.portal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:16px;}
+.pg-card{background:white;border-radius:16px;padding:26px 20px;text-align:center;border:1.5px solid var(--border);cursor:pointer;transition:all .25s;}
+.pg-card:hover{border-color:var(--blue);transform:translateY(-4px);background:linear-gradient(135deg,#eff6ff,#f5f3ff);}
+.pg-ico{font-size:34px;margin-bottom:12px;}
+.pg-card h3{font-size:14px;font-weight:700;margin-bottom:4px;}
+.pg-card p{font-size:12px;color:var(--muted);}
+
+/* ═══ TESTIMONIALS ═══ */
+.testi{background:white;border-radius:18px;padding:28px;border:1.5px solid var(--border);position:relative;transition:all .3s;}
+.testi:hover{border-color:var(--blue-light);box-shadow:0 16px 40px rgba(20,86,245,0.08);}
+.testi::before{content:'\201C';font-family:'Sora',serif;font-size:80px;color:var(--light);position:absolute;top:8px;left:20px;line-height:1;pointer-events:none;}
+.testi-text{color:var(--slate);font-size:14px;line-height:1.75;position:relative;z-index:1;padding-top:28px;}
+.testi-footer{display:flex;align-items:center;gap:12px;margin-top:18px;padding-top:14px;border-top:1px solid var(--border);}
+.tav{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.tav.b{background:linear-gradient(135deg,#dbeafe,#bfdbfe);}
+.tav.v{background:linear-gradient(135deg,#ede9fe,#ddd6fe);}
+.tav.c{background:linear-gradient(135deg,#cffafe,#a5f3fc);}
+.testi-footer h4{font-size:14px;font-weight:700;}
+.testi-footer p{font-size:12px;color:var(--muted);}
+
+/* ═══ NEWS ═══ */
+.news-card{background:white;border-radius:18px;overflow:hidden;border:1.5px solid var(--border);transition:all .3s;}
+.news-card:hover{transform:translateY(-5px);border-color:var(--blue);box-shadow:0 20px 45px rgba(20,86,245,0.1);}
+.news-thumb{height:148px;display:flex;align-items:center;justify-content:center;font-size:50px;}
+.nt1{background:linear-gradient(135deg,#dbeafe,#c7d2fe);}
+.nt2{background:linear-gradient(135deg,#fef3c7,#fde68a);}
+.nt3{background:linear-gradient(135deg,#d1fae5,#a7f3d0);}
+.news-body{padding:22px;}
+.news-pill{display:inline-block;background:var(--light);color:var(--blue);font-size:11px;font-weight:700;padding:4px 12px;border-radius:12px;margin-bottom:10px;}
+.news-body h3{font-size:15.5px;font-weight:700;line-height:1.4;margin-bottom:7px;}
+.news-body p{color:var(--slate);font-size:13px;line-height:1.55;}
+.news-date{color:var(--muted);font-size:12px;margin-top:10px;}
+
+/* ═══ FOOTER ═══ */
+footer{background:var(--navy);color:rgba(255,255,255,0.5);padding:64px 40px 28px;position:relative;overflow:hidden;z-index:1;}
+footer::before{content:'';position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(20,86,245,0.12) 0%,transparent 70%);right:-100px;top:-100px;}
+.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;max-width:1200px;margin:0 auto;position:relative;z-index:1;}
+@media(max-width:900px){.ft-grid{grid-template-columns:1fr 1fr;}}
+.fb h2{font-family:'Sora',sans-serif;background:linear-gradient(135deg,var(--blue-light),var(--cyan-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-size:22px;font-weight:800;margin-bottom:4px;}
+.fb .ftag{color:var(--cyan);font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:14px;}
+.fb .fabout{font-size:13.5px;line-height:1.7;margin-bottom:18px;}
+.fb-contacts span{display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:8px;}
+.fc h4{color:white;font-size:13.5px;font-weight:700;margin-bottom:14px;}
+.fc ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.fc a{color:rgba(255,255,255,0.48);text-decoration:none;font-size:13.5px;transition:color .2s;}
+.fc a:hover{color:var(--cyan-light);}
+.ft-bot{text-align:center;padding-top:30px;margin-top:44px;border-top:1px solid rgba(255,255,255,0.08);font-size:13px;max-width:1200px;margin-left:auto;margin-right:auto;}
+.ft-bot span{background:linear-gradient(135deg,var(--blue-light),var(--cyan-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:700;}
+
+/* ═══ MODALS ═══ */
+.overlay{position:fixed;inset:0;background:rgba(5,13,38,0.65);z-index:9000;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px);}
+.overlay.show{display:flex;}
+.modal{background:white;border-radius:24px;padding:40px;max-width:500px;width:100%;position:relative;animation:mpop .3s cubic-bezier(.4,0,.2,1);}
+@keyframes mpop{from{transform:scale(0.87);opacity:0}to{transform:scale(1);opacity:1}}
+.mcl{position:absolute;top:16px;right:16px;background:var(--light);border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:15px;color:var(--slate);transition:all .2s;}
+.mcl:hover{background:var(--border);}
+.modal h3{font-family:'Sora',sans-serif;font-size:24px;font-weight:800;margin-bottom:6px;}
+.modal .ms{color:var(--slate);font-size:13.5px;margin-bottom:22px;}
+.msucc{text-align:center;}
+.mcheck{font-size:58px;margin-bottom:14px;}
+.tok-box{background:linear-gradient(135deg,var(--blue),var(--violet));border-radius:16px;padding:24px;text-align:center;margin:20px 0;color:white;}
+.tok-box small{font-size:11px;opacity:0.7;display:block;margin-bottom:4px;letter-spacing:1.5px;text-transform:uppercase;}
+.tok-box strong{font-family:'Sora',sans-serif;font-size:46px;font-weight:800;color:white;}
+.mnote{font-size:13px;color:var(--muted);line-height:1.6;}
+
+/* ═══ TOAST ═══ */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--navy);color:white;padding:13px 28px;border-radius:12px;font-size:14px;font-weight:600;z-index:9999;transition:transform .4s cubic-bezier(.4,0,.2,1);white-space:nowrap;box-shadow:0 8px 30px rgba(0,0,0,0.25);border-left:4px solid var(--cyan);}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+/* ═══ SEARCH BAR ═══ */
+.sbar{background:white;border-radius:14px;padding:16px 22px;display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;box-shadow:0 4px 24px rgba(20,86,245,0.08);margin-bottom:34px;border:1.5px solid var(--border);}
+.sbar select,.sbar input{flex:1;min-width:155px;padding:9px 13px;border:1.5px solid var(--border);border-radius:9px;font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;outline:none;background:var(--cream);}
+.sbar select:focus,.sbar input:focus{border-color:var(--blue);}
+.sbar button{padding:9px 24px;background:linear-gradient(135deg,var(--blue),var(--violet));color:white;border:none;border-radius:9px;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;height:41px;font-family:'Plus Jakarta Sans',sans-serif;}
+.sbar button:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(20,86,245,0.35);}
+</style>
+</head>
+<body>
+
+<!-- ═══ ANIMATED PLUS BACKGROUND ═══ -->
+<div class="plus-canvas" id="plusCanvas"></div>
+
+<!-- ═══ PROGRESS BAR ═══ -->
+<div id="progress-bar"></div>
+
+<!-- ═══ PAGE INDICATOR DOTS ═══ -->
+<div class="page-indicator" id="pageIndicator">
+  <div class="pi-dot active" data-label="Home" onclick="goPage('home',this)"></div>
+  <div class="pi-dot" data-label="Doctors" onclick="goPage('doctors',this)"></div>
+  <div class="pi-dot" data-label="Departments" onclick="goPage('departments',this)"></div>
+  <div class="pi-dot" data-label="Queue" onclick="goPage('queue',this)"></div>
+  <div class="pi-dot" data-label="Appointments" onclick="goPage('appointments',this)"></div>
+  <div class="pi-dot" data-label="Pharmacy" onclick="goPage('pharmacy',this)"></div>
+  <div class="pi-dot" data-label="Lab Results" onclick="goPage('labs',this)"></div>
+  <div class="pi-dot" data-label="News" onclick="goPage('news',this)"></div>
+</div>
+
+<!-- ═══ TOAST ═══ -->
+<div class="toast" id="toast">✅ Done!</div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <span>📞 +91 8800 000 000</span>
+    <span>⏰ OPD: Mon–Sat 8 AM – 8 PM</span>
+    <span>💬 care@adicare.in</span>
+  </div>
+  <div class="topbar-right">
+    <a href="#" onclick="goPage('doctors',null)">Find Doctor</a>
+    <a href="#" onclick="goPage('labs',null)">Lab Results</a>
+    <a href="#" onclick="goPage('appointments',null)">Portal</a>
+    <span class="em-pill" onclick="showToast('🚨 Calling Emergency: 108...')">🚨 Emergency 108</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo-wrap" onclick="goPage('home',null)">
+    <!-- AdiCare Logo SVG -->
+    <svg class="logo-mark" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1456f5"/>
+          <stop offset="100%" stop-color="#7c3aed"/>
+        </linearGradient>
+        <linearGradient id="lg2" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#06c0d4"/>
+          <stop offset="100%" stop-color="#4f7dff"/>
+        </linearGradient>
+      </defs>
+      <!-- Outer hexagon-like rounded rect -->
+      <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#lg1)"/>
+      <!-- Plus/Cross -->
+      <rect x="19" y="9" width="10" height="30" rx="3" fill="white"/>
+      <rect x="9" y="19" width="30" height="10" rx="3" fill="white"/>
+      <!-- Center dot -->
+      <circle cx="24" cy="24" r="4.5" fill="url(#lg2)"/>
+      <!-- Corner accents -->
+      <circle cx="9" cy="9" r="2.5" fill="rgba(255,255,255,0.25)"/>
+      <circle cx="39" cy="9" r="2.5" fill="rgba(255,255,255,0.25)"/>
+    </svg>
+    <div class="logo-text">
+      <h1>AdiCare</h1>
+      <div class="tag">Care Beyond Boundaries</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#" class="active" id="nl-home" onclick="navClick(this,'home')">🏠 Home<span class="dot"></span></a>
+    <a href="#" id="nl-doctors" onclick="navClick(this,'doctors')">👨‍⚕️ Doctors<span class="dot"></span></a>
+    <a href="#" id="nl-departments" onclick="navClick(this,'departments')">🏥 Depts<span class="dot"></span></a>
+    <a href="#" id="nl-queue" onclick="navClick(this,'queue')">📊 Queue<span class="dot"></span></a>
+    <a href="#" id="nl-appointments" onclick="navClick(this,'appointments')">📅 Book<span class="dot"></span></a>
+    <a href="#" id="nl-pharmacy" onclick="navClick(this,'pharmacy')">💊 Pharmacy<span class="dot"></span></a>
+    <a href="#" id="nl-labs" onclick="navClick(this,'labs')">🔬 Labs<span class="dot"></span></a>
+    <a href="#" id="nl-news" onclick="navClick(this,'news')">📰 News<span class="dot"></span></a>
+  </div>
+  <button class="nav-cta" onclick="goPage('appointments',null)">📅 Book Appointment</button>
+</nav>
+
+<!-- ════════════════ HOME ════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-glow g1"></div>
+    <div class="hero-glow g2"></div>
+    <div class="hero-glow g3"></div>
+    <div class="hero-content">
+      <div class="hero-badge"><span class="badge-dot"></span>NABH Accredited · ISO 9001:2015 Certified</div>
+      <h2>Advanced Care,<br><span class="grad">Compassionate</span><br><span class="amb">Healing.</span></h2>
+      <p class="sub">AdiCare Hospital brings world-class medical expertise and cutting-edge technology together. Because your health deserves nothing less than the best.</p>
+      <div class="hero-btns">
+        <button class="btn-p" onclick="goPage('appointments',null)">📅 Book Appointment</button>
+        <button class="btn-s" onclick="goPage('queue',null)">📊 Live Queue Status</button>
+      </div>
+    </div>
+    <!-- Floating info cards -->
+    <div class="hero-visual">
+      <div class="hv-card">
+        <div class="hv-top"><div class="hv-ico blue">❤️</div><div><h4>Cardiology OPD</h4><p>Today 9AM–5PM</p></div></div>
+        <div class="hv-num">3 doctors available</div>
+      </div>
+      <div class="hv-card">
+        <div class="hv-top"><div class="hv-ico green">🔬</div><div><h4>Lab Reports</h4><p>Ready in 4 hours</p></div></div>
+        <div class="hv-num">Digital access 24/7</div>
+      </div>
+      <div class="hv-card">
+        <div class="hv-top"><div class="hv-ico amber">⏳</div><div><h4>Current Queue</h4><p>General OPD</p></div></div>
+        <div class="hv-num">~12 min wait</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK ACCESS -->
+  <div class="quickbar">
+    <div class="quickbar-inner">
+      <button class="qb-btn" onclick="goPage('appointments',null)">📅 Book Appointment</button>
+      <button class="qb-btn" onclick="goPage('queue',null)">📊 Live Queue</button>
+      <button class="qb-btn" onclick="goPage('doctors',null)">👨‍⚕️ Find Doctor</button>
+      <button class="qb-btn" onclick="goPage('labs',null)">🔬 Lab Reports</button>
+      <button class="qb-btn" onclick="goPage('pharmacy',null)">💊 Pharmacy</button>
+      <button class="qb-btn" onclick="showToast('🚑 Calling ambulance dispatch...')">🚑 Ambulance 108</button>
+      <button class="qb-btn" onclick="showToast('📱 Opening Telemedicine portal...')">📱 Telemedicine</button>
+      <button class="qb-btn" onclick="showToast('🩸 Blood Bank: +91 8800 000 001')">🩸 Blood Bank</button>
+    </div>
+  </div>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-inner">
+      <span class="ti"><span class="ti-dot"></span>Blood Donation Camp — March 5, Hall A · Register Now</span>
+      <span class="ti"><span class="ti-dot"></span>New 3T MRI Machine Operational — Faster & Clearer Results</span>
+      <span class="ti"><span class="ti-dot"></span>Free Cancer Screening for Women — March 10, Block F</span>
+      <span class="ti"><span class="ti-dot"></span>AdiCare Wins Best Hospital Award 2025 — Andhra Pradesh</span>
+      <span class="ti"><span class="ti-dot"></span>COVID Booster Shots Available — Vaccination Block, Walk-In Welcome</span>
+      <span class="ti"><span class="ti-dot"></span>Telemedicine Consultations Now Live · Book Online</span>
+      <span class="ti"><span class="ti-dot"></span>Blood Donation Camp — March 5, Hall A · Register Now</span>
+      <span class="ti"><span class="ti-dot"></span>New 3T MRI Machine Operational — Faster & Clearer Results</span>
+      <span class="ti"><span class="ti-dot"></span>Free Cancer Screening for Women — March 10, Block F</span>
+      <span class="ti"><span class="ti-dot"></span>AdiCare Wins Best Hospital Award 2025 — Andhra Pradesh</span>
+      <span class="ti"><span class="ti-dot"></span>Telemedicine Consultations Now Live · Book Online</span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <div class="section">
+    <div class="sh center">
+      <div class="label">What We Offer</div>
+      <h2>Comprehensive <em>Medical Care</em></h2>
+      <p>A complete spectrum of hospital services — from specialist consultations to surgery, diagnostics, pharmacy and beyond.</p>
+    </div>
+    <div class="g3">
+      <div class="svc-card" onclick="goPage('departments',null)"><div class="svc-ico b">❤️</div><h3>Cardiology</h3><p>Advanced cardiac care — cath lab, ECG, Echo, angioplasty and round-the-clock monitoring.</p><span class="svc-tag blue">10 Specialists</span><div class="arr">→</div></div>
+      <div class="svc-card" onclick="goPage('departments',null)"><div class="svc-ico v">🧠</div><h3>Neurology</h3><p>Brain & nervous system care — stroke, epilepsy, spine surgery and full neurosurgical team.</p><span class="svc-tag blue">8 Specialists</span><div class="arr">→</div></div>
+      <div class="svc-card" onclick="goPage('departments',null)"><div class="svc-ico c">🦴</div><h3>Orthopedics</h3><p>Joint replacement, sports injury, spine care, arthroscopy and advanced physiotherapy.</p><span class="svc-tag blue">12 Specialists</span><div class="arr">→</div></div>
+      <div class="svc-card" onclick="goPage('departments',null)"><div class="svc-ico p">👶</div><h3>Pediatrics & NICU</h3><p>Dedicated child healthcare from newborns through teens. Level 3 NICU for critical newborns.</p><span class="svc-tag blue">9 Specialists</span><div class="arr">→</div></div>
+      <div class="svc-card" onclick="goPage('departments',null)"><div class="svc-ico v">🔬</div><h3>Oncology</h3><p>Cancer diagnosis, chemotherapy, LINAC radiation therapy, immunotherapy & palliative care.</p><span class="svc-tag blue">7 Specialists</span><div class="arr">→</div></div>
+      <div class="svc-card" onclick="goPage('labs',null)"><div class="svc-ico g">🧪</div><h3>Diagnostics & Lab</h3><p>500+ tests, automated processing, home sample collection, digital reports in 4 hours.</p><span class="svc-tag green">Home Collection</span><div class="arr">→</div></div>
+      <div class="svc-card" onclick="goPage('pharmacy',null)"><div class="svc-ico a">💊</div><h3>Pharmacy</h3><p>24/7 in-hospital pharmacy, generic medicines, home delivery within 3 hours and blood bank.</p><span class="svc-tag amber">24/7 Open</span><div class="arr">→</div></div>
+      <div class="svc-card"><div class="svc-ico b">📱</div><h3>Telemedicine</h3><p>Consult our specialists from home via secure video call. Available daily 8 AM – 10 PM.</p><span class="svc-tag amber">New</span><div class="arr">→</div></div>
+      <div class="svc-card" onclick="goPage('departments',null)"><div class="svc-ico p">🚑</div><h3>Emergency & Trauma</h3><p>Level 1 trauma centre, 30-bed ER, rapid response team, free ambulance 24/7.</p><span class="svc-tag red">Always Open</span><div class="arr">→</div></div>
+    </div>
+  </div>
+
+  <!-- PATIENT PORTAL -->
+  <div style="background:linear-gradient(135deg,#f0f4ff,#f5f3ff);padding:70px 40px;">
+    <div style="max-width:1200px;margin:0 auto;">
+      <div class="sh center">
+        <div class="label">Patient Portal</div>
+        <h2>Everything in <em>One Place</em></h2>
+        <p>Quick access to all patient services — appointments, reports, billing and more.</p>
+      </div>
+      <div class="portal-grid">
+        <div class="pg-card" onclick="goPage('appointments',null)"><div class="pg-ico">📅</div><h3>Book Appointment</h3><p>Online specialist scheduling</p></div>
+        <div class="pg-card" onclick="goPage('queue',null)"><div class="pg-ico">📊</div><h3>Live Queue</h3><p>Real-time wait tracking</p></div>
+        <div class="pg-card" onclick="goPage('labs',null)"><div class="pg-ico">📋</div><h3>Lab Reports</h3><p>Digital results anytime</p></div>
+        <div class="pg-card" onclick="goPage('pharmacy',null)"><div class="pg-ico">💊</div><h3>Pharmacy</h3><p>Order & track medicines</p></div>
+        <div class="pg-card" onclick="showToast('💳 Opening Bills & Payments...')"><div class="pg-ico">🧾</div><h3>Bills & Receipts</h3><p>View & download invoices</p></div>
+        <div class="pg-card" onclick="showToast('📁 Opening Health Records...')"><div class="pg-ico">📁</div><h3>Health Records</h3><p>Complete medical history</p></div>
+        <div class="pg-card" onclick="showToast('💬 Opening Doctor Chat...')"><div class="pg-ico">💬</div><h3>Chat with Doctor</h3><p>Quick queries answered</p></div>
+        <div class="pg-card" onclick="showToast('🩺 Viewing Health Packages...')"><div class="pg-ico">🩺</div><h3>Health Packages</h3><p>Annual checkup plans</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <div class="section">
+    <div class="sh center">
+      <div class="label">Patient Stories</div>
+      <h2>What Our <em>Patients Say</em></h2>
+    </div>
+    <div class="g3">
+      <div class="testi"><p class="testi-text">The cardiology team at AdiCare saved my father's life. From the emergency room to recovery — the care was extraordinary. Every doctor and nurse went above and beyond.</p><div class="testi-footer"><div class="tav b">👨</div><div><h4>Ramesh Naidu</h4><p>Cardiac patient, Kakinada</p></div><div style="margin-left:auto;color:var(--amber);font-size:15px;">★★★★★</div></div></div>
+      <div class="testi"><p class="testi-text">Delivered my baby here and the entire team was so warm. My little one needed the NICU and the doctors were outstanding. I felt completely safe and cared for throughout.</p><div class="testi-footer"><div class="tav v">👩</div><div><h4>Lakshmi Devi</h4><p>Maternity patient</p></div><div style="margin-left:auto;color:var(--amber);font-size:15px;">★★★★★</div></div></div>
+      <div class="testi"><p class="testi-text">Knee replacement at AdiCare was seamless. Dr. Arjun's skill and the physio team had me walking again in 6 weeks. The online booking system made everything so simple.</p><div class="testi-footer"><div class="tav c">👴</div><div><h4>K. Subrahmanyam</h4><p>Orthopedics patient</p></div><div style="margin-left:auto;color:var(--amber);font-size:15px;">★★★★★</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ DOCTORS ════════════════ -->
+<div id="page-doctors" class="page">
+  <div class="section">
+    <div class="sh">
+      <div class="label">Our Team</div>
+      <h2>Meet Our <em>Specialists</em></h2>
+      <p>Highly qualified, experienced doctors dedicated to your wellbeing.</p>
+    </div>
+    <div class="sbar">
+      <select><option>All Departments</option><option>Cardiology</option><option>Neurology</option><option>Orthopedics</option><option>Pediatrics</option><option>Gynecology</option><option>General Medicine</option></select>
+      <input type="text" placeholder="Search by name...">
+      <select><option>All Days</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select>
+      <button onclick="showToast('🔍 Searching doctors...')">🔍 Search</button>
+    </div>
+    <div class="g3">
+      <div class="doc-card"><div class="doc-av da1">👨‍⚕️<span class="av-badge av-yes">✅ Available</span></div><div class="doc-info"><h3>Dr. Rajan Mehta</h3><div class="doc-spec">Senior Cardiologist</div><div class="doc-exp">MBBS, MD, DM Cardiology · 18 yrs</div><div class="doc-rating"><span class="stars">★★★★★</span> 4.9 (312 reviews)</div><div class="doc-btns"><button class="dbtn dbtn-p" onclick="openBook('Dr. Rajan Mehta','Cardiology')">Book</button><button class="dbtn dbtn-s" onclick="showToast('👨‍⚕️ Loading Dr. Rajan\'s profile...')">Profile</button></div></div></div>
+      <div class="doc-card"><div class="doc-av da2">👩‍⚕️<span class="av-badge av-yes">✅ Available</span></div><div class="doc-info"><h3>Dr. Priya Sharma</h3><div class="doc-spec">Head of Neurology</div><div class="doc-exp">MBBS, MD, DM Neurology · 14 yrs</div><div class="doc-rating"><span class="stars">★★★★★</span> 4.8 (278 reviews)</div><div class="doc-btns"><button class="dbtn dbtn-p" onclick="openBook('Dr. Priya Sharma','Neurology')">Book</button><button class="dbtn dbtn-s" onclick="showToast('👩‍⚕️ Loading Dr. Priya\'s profile...')">Profile</button></div></div></div>
+      <div class="doc-card"><div class="doc-av da3">👨‍⚕️<span class="av-badge av-no">🔴 On Leave</span></div><div class="doc-info"><h3>Dr. Arjun Patel</h3><div class="doc-spec">Orthopedic Surgeon</div><div class="doc-exp">MBBS, MS Ortho · 22 yrs</div><div class="doc-rating"><span class="stars">★★★★★</span> 4.9 (445 reviews)</div><div class="doc-btns"><button class="dbtn dbtn-p" onclick="openBook('Dr. Arjun Patel','Orthopedics')">Book</button><button class="dbtn dbtn-s">Profile</button></div></div></div>
+      <div class="doc-card"><div class="doc-av da4">👩‍⚕️<span class="av-badge av-yes">✅ Available</span></div><div class="doc-info"><h3>Dr. Kavitha Nair</h3><div class="doc-spec">Pediatrician</div><div class="doc-exp">MBBS, MD Pediatrics · 10 yrs</div><div class="doc-rating"><span class="stars">★★★★★</span> 4.9 (389 reviews)</div><div class="doc-btns"><button class="dbtn dbtn-p" onclick="openBook('Dr. Kavitha Nair','Pediatrics')">Book</button><button class="dbtn dbtn-s">Profile</button></div></div></div>
+      <div class="doc-card"><div class="doc-av da5">👨‍⚕️<span class="av-badge av-yes">✅ Available</span></div><div class="doc-info"><h3>Dr. Suresh Kumar</h3><div class="doc-spec">General Physician</div><div class="doc-exp">MBBS, MD General Medicine · 15 yrs</div><div class="doc-rating"><span class="stars">★★★★☆</span> 4.7 (521 reviews)</div><div class="doc-btns"><button class="dbtn dbtn-p" onclick="openBook('Dr. Suresh Kumar','General Medicine')">Book</button><button class="dbtn dbtn-s">Profile</button></div></div></div>
+      <div class="doc-card"><div class="doc-av da6">👩‍⚕️<span class="av-badge av-soon">🕐 Joining Soon</span></div><div class="doc-info"><h3>Dr. Ananya Reddy</h3><div class="doc-spec">Gynecologist & Obstetrician</div><div class="doc-exp">MBBS, MS OBG · 12 yrs</div><div class="doc-rating"><span class="stars">★★★★★</span> 4.8 (301 reviews)</div><div class="doc-btns"><button class="dbtn dbtn-p" onclick="openBook('Dr. Ananya Reddy','Gynecology')">Book</button><button class="dbtn dbtn-s">Profile</button></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ DEPARTMENTS ════════════════ -->
+<div id="page-departments" class="page">
+  <div class="section">
+    <div class="sh center">
+      <div class="label">Our Departments</div>
+      <h2>Specialist <em>Departments</em></h2>
+      <p>State-of-the-art facilities and expert teams across every major speciality.</p>
+    </div>
+    <div class="g3">
+      <div class="dept-card"><div class="dept-top"><div class="dept-ico b">❤️</div><h3>Cardiology</h3><p>Catheterization lab, 2D Echo, Holter, Angioplasty, Bypass surgery, 24/7 cardiac monitoring.</p></div><div class="dept-footer"><span>📍 Block A, Floors 3–4</span><button onclick="openBook('','Cardiology')">Book Appt</button></div></div>
+      <div class="dept-card"><div class="dept-top"><div class="dept-ico v">🧠</div><h3>Neurology & Neurosurgery</h3><p>Stroke unit, epilepsy monitoring, deep brain stimulation, spine surgery.</p></div><div class="dept-footer"><span>📍 Block B, Floor 2</span><button onclick="openBook('','Neurology')">Book Appt</button></div></div>
+      <div class="dept-card"><div class="dept-top"><div class="dept-ico c">🦴</div><h3>Orthopedics</h3><p>Joint replacement, arthroscopy, sports medicine, physiotherapy gym and recovery ward.</p></div><div class="dept-footer"><span>📍 Block C, Floor 5</span><button onclick="openBook('','Orthopedics')">Book Appt</button></div></div>
+      <div class="dept-card"><div class="dept-top"><div class="dept-ico p">👶</div><h3>Pediatrics & NICU</h3><p>Child health, vaccination, NICU for premature births, pediatric surgery.</p></div><div class="dept-footer"><span>📍 Block D, Floor 1</span><button onclick="openBook('','Pediatrics')">Book Appt</button></div></div>
+      <div class="dept-card"><div class="dept-top"><div class="dept-ico p">👶</div><h3>Obstetrics & Gynecology</h3><p>Antenatal care, delivery suite, high-risk pregnancy management, laparoscopic gynecology.</p></div><div class="dept-footer"><span>📍 Block E, Floor 2</span><button onclick="openBook('','Gynecology')">Book Appt</button></div></div>
+      <div class="dept-card"><div class="dept-top"><div class="dept-ico v">🔬</div><h3>Oncology</h3><p>Medical oncology, LINAC radiation therapy, chemotherapy daycare, palliative care.</p></div><div class="dept-footer"><span>📍 Block F, Floor 3</span><button onclick="openBook('','Oncology')">Book Appt</button></div></div>
+      <div class="dept-card"><div class="dept-top"><div class="dept-ico c">🫁</div><h3>Pulmonology</h3><p>Spirometry, bronchoscopy, sleep lab, allergy testing, respiratory ICU.</p></div><div class="dept-footer"><span>📍 Block G, Floor 2</span><button onclick="openBook('','Pulmonology')">Book Appt</button></div></div>
+      <div class="dept-card"><div class="dept-top"><div class="dept-ico b">👁️</div><h3>Ophthalmology</h3><p>Cataract, LASIK, retina, glaucoma clinic, cornea transplant, pediatric eye care.</p></div><div class="dept-footer"><span>📍 Block H, Floor 1</span><button onclick="openBook('','Ophthalmology')">Book Appt</button></div></div>
+      <div class="dept-card"><div class="dept-top"><div class="dept-ico g">🦷</div><h3>Dental</h3><p>General dentistry, orthodontics, implants, oral surgery, cosmetic dentistry.</p></div><div class="dept-footer"><span>📍 Ground Floor</span><button onclick="openBook('','Dental')">Book Appt</button></div></div>
+      <div class="dept-card"><div class="dept-top"><div class="dept-ico a">🧴</div><h3>Dermatology</h3><p>Skin, hair, nail disorders, cosmetic dermatology, laser treatments.</p></div><div class="dept-footer"><span>📍 Block I, Floor 1</span><button onclick="openBook('','Dermatology')">Book Appt</button></div></div>
+      <div class="dept-card"><div class="dept-top"><div class="dept-ico g">🧪</div><h3>Pathology & Diagnostics</h3><p>500+ tests, home collection, 3T MRI, CT scan, digital reports in 4 hours.</p></div><div class="dept-footer"><span>📍 Ground Floor · 24/7</span><button onclick="goPage('labs',null)">Reports</button></div></div>
+      <div class="dept-card" style="border-color:var(--red);"><div class="dept-top"><div class="dept-ico p">🚑</div><h3>Emergency & Trauma</h3><p>Level 1 trauma centre, 30-bed ER, rapid response team, free ambulance 24/7.</p></div><div class="dept-footer"><span style="color:var(--red);font-weight:700;">🔴 24/7 OPEN</span><button style="background:var(--red);" onclick="showToast('🚨 Calling Emergency: 108...')">Call 108</button></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ QUEUE ════════════════ -->
+<div id="page-queue" class="page">
+  <div class="qsec">
+    <div class="q-inner">
+      <div class="q-hdr">
+        <div><h2>Live Queue Status</h2><p>Real-time tracking across all departments · Auto-refreshes every minute</p></div>
+        <div class="live-badge"><div class="ld"></div>LIVE · Just Updated</div>
+      </div>
+      <div class="qg">
+        <div class="qc"><div class="qc-hdr"><h3>❤️ Cardiology</h3><span class="qs qs-busy">Busy</span></div><div class="qi-list">
+          <div class="qi"><div class="qn now">12</div><div class="qd"><span>Currently Serving</span><span>Room 301 · Dr. Rajan</span></div><div class="qw">Now</div></div>
+          <div class="qi"><div class="qn">13</div><div class="qd"><span>Ramesh K.</span><span>OPD Consultation</span></div><div class="qw" data-min="10">~10 min</div></div>
+          <div class="qi"><div class="qn">14</div><div class="qd"><span>Meena S.</span><span>Follow-up</span></div><div class="qw" data-min="25">~25 min</div></div>
+          <div class="qi"><div class="qn">15</div><div class="qd"><span>Joseph T.</span><span>ECG Review</span></div><div class="qw" data-min="40">~40 min</div></div>
+        </div></div>
+        <div class="qc"><div class="qc-hdr"><h3>🧠 Neurology</h3><span class="qs qs-mod">Moderate</span></div><div class="qi-list">
+          <div class="qi"><div class="qn now">7</div><div class="qd"><span>Currently Serving</span><span>Room 210 · Dr. Priya</span></div><div class="qw">Now</div></div>
+          <div class="qi"><div class="qn">8</div><div class="qd"><span>Lakshmi P.</span><span>New Patient</span></div><div class="qw" data-min="15">~15 min</div></div>
+          <div class="qi"><div class="qn">9</div><div class="qd"><span>Vijay R.</span><span>MRI Consult</span></div><div class="qw" data-min="30">~30 min</div></div>
+        </div></div>
+        <div class="qc"><div class="qc-hdr"><h3>👶 Pediatrics</h3><span class="qs qs-free">Open</span></div><div class="qi-list">
+          <div class="qi"><div class="qn now">3</div><div class="qd"><span>Currently Serving</span><span>Room 104 · Dr. Kavitha</span></div><div class="qw">Now</div></div>
+          <div class="qi"><div class="qn">4</div><div class="qd"><span>Arun Family</span><span>Vaccination</span></div><div class="qw" data-min="8">~8 min</div></div>
+        </div></div>
+        <div class="qc"><div class="qc-hdr"><h3>🦴 Orthopedics</h3><span class="qs qs-mod">Moderate</span></div><div class="qi-list">
+          <div class="qi"><div class="qn now">19</div><div class="qd"><span>Currently Serving</span><span>OT 2 · Dr. Arjun</span></div><div class="qw">Now</div></div>
+          <div class="qi"><div class="qn">20</div><div class="qd"><span>Sriram N.</span><span>X-Ray Review</span></div><div class="qw" data-min="18">~18 min</div></div>
+          <div class="qi"><div class="qn">21</div><div class="qd"><span>Deepa M.</span><span>Knee Consult</span></div><div class="qw" data-min="35">~35 min</div></div>
+        </div></div>
+        <div class="qc"><div class="qc-hdr"><h3>🧪 Lab / Diagnostics</h3><span class="qs qs-busy">Busy</span></div><div class="qi-list">
+          <div class="qi"><div class="qn now">41</div><div class="qd"><span>Currently Serving</span><span>Counter 1 & 2</span></div><div class="qw">Now</div></div>
+          <div class="qi"><div class="qn">42</div><div class="qd"><span>Blood Sample</span><span>Counter 2</span></div><div class="qw" data-min="5">~5 min</div></div>
+          <div class="qi"><div class="qn">43</div><div class="qd"><span>Urine Analysis</span><span>Waiting</span></div><div class="qw" data-min="12">~12 min</div></div>
+        </div></div>
+        <div class="qc"><div class="qc-hdr"><h3>🩺 General OPD</h3><span class="qs qs-free">Open</span></div><div class="qi-list">
+          <div class="qi"><div class="qn now">56</div><div class="qd"><span>Currently Serving</span><span>Room 5 · Dr. Suresh</span></div><div class="qw">Now</div></div>
+          <div class="qi"><div class="qn">57</div><div class="qd"><span>Fatima B.</span><span>Routine Checkup</span></div><div class="qw" data-min="10">~10 min</div></div>
+        </div></div>
+      </div>
+      <div class="q-acts">
+        <button class="qa qa-p" onclick="openM('m-queue')">🎟️ Get Queue Token</button>
+        <button class="qa qa-o" onclick="checkTok()">🔍 Check My Token</button>
+        <button class="qa qa-o" onclick="showToast('📱 SMS alerts enabled for your token!')">📱 SMS When My Turn</button>
+        <button class="qa qa-o" onclick="showToast('🚑 Ambulance dispatched! ETA ~8 min.')">🚑 Call Ambulance</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ APPOINTMENTS ════════════════ -->
+<div id="page-appointments" class="page">
+  <div class="section">
+    <div class="sh">
+      <div class="label">Book Online</div>
+      <h2>Schedule an <em>Appointment</em></h2>
+      <p>Simple, fast and paperless. Instant SMS confirmation guaranteed.</p>
+    </div>
+    <div class="g2">
+      <div class="form-box">
+        <h3>Patient Details</h3>
+        <p class="fdesc">Fill in your details and preferred slot — we'll confirm within minutes.</p>
+        <div class="fg-row">
+          <div class="fg"><label>First Name</label><input type="text" id="fn" placeholder="First name"></div>
+          <div class="fg"><label>Last Name</label><input type="text" id="ln" placeholder="Last name"></div>
+        </div>
+        <div class="fg-row">
+          <div class="fg"><label>Phone</label><input type="tel" id="ph" placeholder="+91 9..."></div>
+          <div class="fg"><label>Age</label><input type="number" id="ag" placeholder="Age" min="0" max="120"></div>
+        </div>
+        <div class="fg"><label>Gender</label><select><option>Select</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+        <div class="fg"><label>Department</label><select id="ap-dept"><option value="">Select Department</option><option>Cardiology</option><option>Neurology</option><option>Orthopedics</option><option>Pediatrics</option><option>Gynecology</option><option>General Medicine</option><option>Ophthalmology</option><option>Dermatology</option><option>Oncology</option><option>Dental</option><option>ENT</option></select></div>
+        <div class="fg"><label>Preferred Doctor</label><select id="ap-doc"><option>Any Available Doctor</option><option>Dr. Rajan Mehta</option><option>Dr. Priya Sharma</option><option>Dr. Kavitha Nair</option><option>Dr. Suresh Kumar</option></select></div>
+        <div class="fg-row">
+          <div class="fg"><label>Date</label><input type="date" id="ap-date"></div>
+          <div class="fg"><label>Time Slot</label><select><option>09:00 AM</option><option>09:30 AM</option><option>10:00 AM</option><option>10:30 AM</option><option>11:00 AM</option><option>02:00 PM</option><option>03:00 PM</option><option>04:00 PM</option></select></div>
+        </div>
+        <div class="fg"><label>Visit Type</label><select><option>OPD Consultation</option><option>Follow-Up</option><option>Emergency</option><option>Health Package</option><option>Telemedicine</option></select></div>
+        <div class="fg"><label>Symptoms / Reason (optional)</label><textarea rows="3" placeholder="Briefly describe your concern..."></textarea></div>
+        <button class="sbtn" onclick="submitAppt()">✅ Confirm Appointment →</button>
+      </div>
+      <div>
+        <div class="info-stack">
+          <div class="ic"><div class="ic-ico b">📞</div><div><h4>Call to Book</h4><p>Call <strong>+91 8800 000 000</strong> Mon–Sat 8 AM – 8 PM to book with our team.</p></div></div>
+          <div class="ic"><div class="ic-ico g">✅</div><div><h4>Instant Confirmation</h4><p>Receive your token, doctor and room number via SMS right after booking.</p></div></div>
+          <div class="ic"><div class="ic-ico y">💳</div><div><h4>Insurance Accepted</h4><p>Star Health, ICICI Lombard, Ayushman Bharat, CGHS, ESI and all major insurers.</p></div></div>
+          <div class="ic"><div class="ic-ico v">📱</div><div><h4>Telemedicine</h4><p>Book a video consult from home. We send a secure link to join.</p></div></div>
+          <div class="ic"><div class="ic-ico r">🚑</div><div><h4>Emergency Walk-In</h4><p>No appointment needed for emergencies. ER open 24/7 at Block J — main gate.</p></div></div>
+        </div>
+        <div class="hours-card">
+          <h4>⏰ OPD Hours</h4>
+          <div class="hr"><span>Monday – Friday</span><span>8:00 AM – 8:00 PM</span></div>
+          <div class="hr"><span>Saturday</span><span>8:00 AM – 6:00 PM</span></div>
+          <div class="hr closed"><span>Sunday</span><span>Emergency Only</span></div>
+          <div class="hr"><span>Emergency / ICU</span><span>24 Hours · 7 Days</span></div>
+          <div class="hr"><span>Lab & Diagnostics</span><span>24 Hours · 7 Days</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ PHARMACY ════════════════ -->
+<div id="page-pharmacy" class="page">
+  <div class="section">
+    <div class="sh center">
+      <div class="label">Pharmacy</div>
+      <h2>Hospital <em>Pharmacy</em></h2>
+      <p>Fully stocked 24/7 — generics, branded medicines, home delivery and blood bank.</p>
+    </div>
+    <div class="g3">
+      <div class="ph-card"><div class="ph-ico">🏪</div><h3>Main Pharmacy</h3><p>Ground floor, near OPD exit. All prescription and OTC medicines. In-house pharmacist always on duty.</p><div class="ph-time open">✅ Open 24/7 <span class="ph-badge">ALWAYS OPEN</span></div></div>
+      <div class="ph-card"><div class="ph-ico">💊</div><h3>Generic Medicine Wing</h3><p>Jan Aushadhi certified. Same quality medicines up to 80% cheaper than branded alternatives.</p><div class="ph-time hours">⏰ 8 AM – 10 PM</div></div>
+      <div class="ph-card"><div class="ph-ico">🛵</div><h3>Home Delivery</h3><p>Medicines delivered to your door in 3 hours. Available within 15 km of the hospital.</p><div class="ph-time hours">⏰ 9 AM – 9 PM</div></div>
+      <div class="ph-card"><div class="ph-ico">🩸</div><h3>Blood Bank</h3><p>All blood groups including O-negative. Platelets, plasma and apheresis available on-site.</p><div class="ph-time open">✅ Open 24/7 <span class="ph-badge">ALWAYS OPEN</span></div></div>
+      <div class="ph-card"><div class="ph-ico">💉</div><h3>Injection & IV Room</h3><p>Sterile room for IV fluids, IM injections and infusion therapy under nursing supervision.</p><div class="ph-time open">✅ Open 24/7</div></div>
+      <div class="ph-card"><div class="ph-ico">🌡️</div><h3>Medical Supplies</h3><p>Surgical kits, wound care, glucose monitors, BP machines, nebulizers, orthopedic supports.</p><div class="ph-time hours">⏰ 8 AM – 8 PM</div></div>
+    </div>
+    <!-- PRESCRIPTION UPLOAD -->
+    <div style="margin-top:56px;background:linear-gradient(135deg,#eff6ff,#f5f3ff);border-radius:22px;padding:48px;max-width:580px;margin-left:auto;margin-right:auto;text-align:center;border:1.5px solid var(--border);">
+      <div style="font-size:60px;margin-bottom:16px;">📋</div>
+      <h3 style="font-family:'Sora',sans-serif;font-size:24px;font-weight:800;margin-bottom:8px;">Upload Prescription</h3>
+      <p style="color:var(--slate);font-size:14px;margin-bottom:26px;">Upload your doctor's prescription and we'll prepare your medicine pack. Same-day delivery available.</p>
+      <input type="file" id="presc-file" accept=".jpg,.jpeg,.png,.pdf" style="display:none" onchange="handlePresc(this)">
+      <button class="sbtn" style="width:auto;padding:13px 36px;" onclick="document.getElementById('presc-file').click()">📎 Choose Prescription File</button>
+      <div id="presc-ok" style="display:none;margin-top:14px;background:#d1fae5;border-radius:10px;padding:12px;color:#065f46;font-weight:700;font-size:14px;"></div>
+      <p style="color:var(--muted);font-size:12.5px;margin-top:14px;">Or WhatsApp: <strong>+91 98765 00000</strong> · JPG, PNG, PDF (max 5MB)</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ LAB RESULTS ════════════════ -->
+<div id="page-labs" class="page">
+  <div class="section">
+    <div class="sh">
+      <div class="label">Diagnostics</div>
+      <h2>Lab <em>Results</em> & Reports</h2>
+      <p>Access your test results digitally, securely and instantly.</p>
+    </div>
+    <div class="lab-search-box">
+      <h3>🔍 Fetch Your Report</h3>
+      <div class="lfields">
+        <div class="fg"><label>Patient ID / Barcode</label><input type="text" id="lab-id" placeholder="e.g. ADC-2026-04821"></div>
+        <div class="fg"><label>Date of Birth</label><input type="date" id="lab-dob"></div>
+        <div class="fg"><label>Test Date</label><input type="date" id="lab-date"></div>
+        <button onclick="fetchLab()">Fetch Report</button>
+      </div>
+    </div>
+    <div id="lab-results" style="display:none;">
+      <div style="background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid var(--border);border-radius:12px;padding:15px 20px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:13.5px;">
+        <div><strong style="color:var(--blue);">Patient:</strong> Venkatarama Rao &nbsp;|&nbsp; <strong style="color:var(--blue);">ID:</strong> ADC-2026-04821 &nbsp;|&nbsp; <strong style="color:var(--blue);">Date:</strong> 01 Mar 2026</div>
+        <div style="color:var(--muted);font-size:12px;">Reported by: Dr. Suresh Kumar | AdiCare Diagnostics Lab</div>
+      </div>
+      <div class="lab-tbl">
+        <table>
+          <thead><tr><th>Test Name</th><th>Your Value</th><th>Unit</th><th>Normal Range</th><th>Status</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr><td>Hemoglobin</td><td><strong>12.8</strong></td><td>g/dL</td><td>13.0 – 17.0</td><td><span class="lp lp-l">Low</span></td><td style="color:var(--slate);font-size:12.5px;">Slightly below range</td></tr>
+            <tr><td>WBC Count</td><td><strong>7,200</strong></td><td>/μL</td><td>4,000 – 11,000</td><td><span class="lp lp-n">Normal</span></td><td></td></tr>
+            <tr><td>Platelet Count</td><td><strong>2.4L</strong></td><td>/μL</td><td>1.5L – 4.5L</td><td><span class="lp lp-n">Normal</span></td><td></td></tr>
+            <tr><td>Blood Sugar (Fasting)</td><td><strong>108</strong></td><td>mg/dL</td><td>70 – 100</td><td><span class="lp lp-l">Borderline</span></td><td style="color:var(--slate);font-size:12.5px;">Consult physician</td></tr>
+            <tr><td>Creatinine</td><td><strong>0.9</strong></td><td>mg/dL</td><td>0.7 – 1.2</td><td><span class="lp lp-n">Normal</span></td><td></td></tr>
+            <tr><td>Total Cholesterol</td><td><strong>218</strong></td><td>mg/dL</td><td>&lt; 200</td><td><span class="lp lp-h">High</span></td><td style="color:var(--slate);font-size:12.5px;">Dietary advice</td></tr>
+            <tr><td>TSH</td><td><strong>3.2</strong></td><td>μIU/mL</td><td>0.4 – 4.0</td><td><span class="lp lp-n">Normal</span></td><td></td></tr>
+            <tr><td>Vitamin D</td><td><strong>18.4</strong></td><td>ng/mL</td><td>30 – 100</td><td><span class="lp lp-l">Deficient</span></td><td style="color:var(--slate);font-size:12.5px;">Supplements needed</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="lab-acts">
+        <button class="lbtn lbtn-p" onclick="showToast('📥 Downloading PDF report...')">📥 Download PDF</button>
+        <button class="lbtn lbtn-s" onclick="showToast('📤 Report shared with your doctor.')">📤 Share with Doctor</button>
+        <button class="lbtn lbtn-s" onclick="showToast('💬 WhatsApp link sent to your mobile.')">💬 WhatsApp Report</button>
+        <button class="lbtn lbtn-s" onclick="goPage('appointments',null)">📅 Book Follow-Up</button>
+      </div>
+    </div>
+    <div style="margin-top:52px;">
+      <div class="sh"><div class="label">Available</div><h2>Diagnostic <em>Services</em></h2></div>
+      <div class="g4">
+        <div class="ph-card"><div class="ph-ico">🩸</div><h3>Pathology Lab</h3><p>500+ tests — CBC, LFT, KFT, Lipid, Thyroid, Cultures.</p><div class="ph-time open">✅ 24/7 · Reports in 4 hrs</div></div>
+        <div class="ph-card"><div class="ph-ico">📡</div><h3>Radiology</h3><p>Digital X-ray, 3T MRI, 128-slice CT, Mammography.</p><div class="ph-time open">✅ 24/7 Emergency</div></div>
+        <div class="ph-card"><div class="ph-ico">🫀</div><h3>Cardiac Tests</h3><p>ECG, 2D Echo, TMT, Holter, Stress Echo.</p><div class="ph-time hours">⏰ 8 AM – 8 PM</div></div>
+        <div class="ph-card"><div class="ph-ico">🧬</div><h3>Genetic Testing</h3><p>BRCA, chromosomal analysis, prenatal, carrier screening.</p><div class="ph-time hours">⏰ By Appointment</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ NEWS ════════════════ -->
+<div id="page-news" class="page">
+  <div class="section">
+    <div class="sh center">
+      <div class="label">Updates</div>
+      <h2>News &amp; <em>Events</em></h2>
+      <p>Stay up to date with the latest from AdiCare Hospital.</p>
+    </div>
+    <div class="g3">
+      <div class="news-card"><div class="news-thumb nt2">🏆</div><div class="news-body"><span class="news-pill">Award</span><h3>AdiCare Wins "Best Hospital in AP" 2025</h3><p>Recognized at the State Health Summit for outstanding patient care and medical innovation.</p><div class="news-date">📅 Feb 20, 2026</div></div></div>
+      <div class="news-card"><div class="news-thumb nt1">🩸</div><div class="news-body"><span class="news-pill">Event</span><h3>Free Blood Donation Camp — March 5</h3><p>Annual drive open to healthy adults 18–65. Free basic health checkup on donation day.</p><div class="news-date">📅 Mar 5, 2026</div></div></div>
+      <div class="news-card"><div class="news-thumb nt3">🔬</div><div class="news-body"><span class="news-pill">Technology</span><h3>New 3T MRI Machine Now Operational</h3><p>40% faster scans with superior image clarity for faster and more accurate diagnosis.</p><div class="news-date">📅 Feb 15, 2026</div></div></div>
+      <div class="news-card"><div class="news-thumb nt1">💉</div><div class="news-body"><span class="news-pill">Health Camp</span><h3>Free Cancer Screening — March 10</h3><p>Cervical & breast cancer screening free for women above 30. Register at Block F OPD.</p><div class="news-date">📅 Mar 10, 2026</div></div></div>
+      <div class="news-card"><div class="news-thumb nt2">👩‍⚕️</div><div class="news-body"><span class="news-pill">Staff News</span><h3>Dr. Priya Sharma Joins as Head of Neurology</h3><p>Formerly of AIIMS Delhi, Dr. Priya brings world-class neurological expertise to AdiCare.</p><div class="news-date">📅 Jan 28, 2026</div></div></div>
+      <div class="news-card"><div class="news-thumb nt3">📱</div><div class="news-body"><span class="news-pill">New Service</span><h3>Telemedicine Consultations Now Live</h3><p>Consult AdiCare specialists from home via secure video. Book your slot online today.</p><div class="news-date">📅 Jan 10, 2026</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-grid">
+    <div class="fb">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:4px;">
+        <svg width="36" height="36" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="44" height="44" rx="14" fill="url(#lg1)"/><rect x="19" y="9" width="10" height="30" rx="3" fill="white"/><rect x="9" y="19" width="30" height="10" rx="3" fill="white"/><circle cx="24" cy="24" r="4.5" fill="#06c0d4"/></svg>
+        <div><h2>AdiCare</h2><div class="ftag">Care Beyond Boundaries</div></div>
+      </div>
+      <p class="fabout">AdiCare Hospital has been a trusted healthcare partner for Andhra Pradesh since 1994. We combine medical expertise with genuine compassion — because you deserve care beyond boundaries.</p>
+      <div class="fb-contacts">
+        <span>📞 +91 8800 000 000</span>
+        <span>📧 care@adicare.in</span>
+        <span>⏰ OPD: Mon–Sat 8 AM – 8 PM</span>
+        <span>🚑 Emergency / Ambulance: 108</span>
+      </div>
+    </div>
+    <div class="fc"><h4>Quick Links</h4><ul><li><a href="#" onclick="goPage('home',null)">Home</a></li><li><a href="#" onclick="goPage('doctors',null)">Our Doctors</a></li><li><a href="#" onclick="goPage('departments',null)">Departments</a></li><li><a href="#" onclick="goPage('appointments',null)">Book Appointment</a></li><li><a href="#" onclick="goPage('queue',null)">Live Queue</a></li></ul></div>
+    <div class="fc"><h4>Services</h4><ul><li><a href="#" onclick="goPage('pharmacy',null)">Pharmacy</a></li><li><a href="#" onclick="goPage('labs',null)">Lab Results</a></li><li><a href="#">Blood Bank</a></li><li><a href="#">Ambulance</a></li><li><a href="#">Telemedicine</a></li></ul></div>
+    <div class="fc"><h4>Information</h4><ul><li><a href="#">Insurance Partners</a></li><li><a href="#">Patient Rights</a></li><li><a href="#">Visitor Policy</a></li><li><a href="#" onclick="goPage('news',null)">News & Events</a></li><li><a href="#">Careers</a></li></ul></div>
+  </div>
+  <div class="ft-bot">
+    <p>© 2026 AdiCare Hospital. All rights reserved. &nbsp;|&nbsp; <span>Care Beyond Boundaries</span> &nbsp;|&nbsp; NABH Accredited &nbsp;|&nbsp; ISO 9001:2015</p>
+  </div>
+</footer>
+
+<!-- ═══ MODALS ═══ -->
+<div class="overlay" id="m-book">
+  <div class="modal">
+    <button class="mcl" onclick="closeM('m-book')">✕</button>
+    <h3>Book Appointment</h3>
+    <p class="ms" id="m-book-sub">Quick booking with your preferred specialist.</p>
+    <div class="fg"><label>Full Name</label><input type="text" id="mb-name" placeholder="Full name"></div>
+    <div class="fg"><label>Phone</label><input type="tel" id="mb-ph" placeholder="+91 ..."></div>
+    <div class="fg"><label>Date</label><input type="date" id="mb-date"></div>
+    <div class="fg"><label>Time Slot</label><select><option>09:00 AM</option><option>10:00 AM</option><option>11:00 AM</option><option>02:00 PM</option><option>03:00 PM</option></select></div>
+    <button class="sbtn" onclick="confirmBook()">✅ Confirm Appointment</button>
+  </div>
+</div>
+
+<div class="overlay" id="m-success">
+  <div class="modal">
+    <button class="mcl" onclick="closeM('m-success')">✕</button>
+    <div class="msucc">
+      <div class="mcheck">✅</div>
+      <h3>Appointment Confirmed!</h3>
+      <p class="ms">Your booking at AdiCare Hospital is confirmed.</p>
+      <div class="tok-box">
+        <small>Your Token Number</small>
+        <strong id="tok-num">A-042</strong>
+      </div>
+      <p class="mnote">An SMS confirmation with your doctor, room number and time has been sent. Please arrive 15 minutes early with a valid ID.</p>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="m-queue">
+  <div class="modal">
+    <button class="mcl" onclick="closeM('m-queue')">✕</button>
+    <h3>Get Queue Token</h3>
+    <p class="ms">Select a department and get a digital token with your wait time.</p>
+    <div class="fg"><label>Department</label><select id="q-sel"><option>Cardiology</option><option>Neurology</option><option>Orthopedics</option><option>Pediatrics</option><option>General OPD</option><option>Lab / Diagnostics</option></select></div>
+    <div class="fg"><label>Your Name</label><input type="text" id="q-name" placeholder="Full name"></div>
+    <div class="fg"><label>Phone (for SMS)</label><input type="tel" id="q-ph" placeholder="+91 ..."></div>
+    <button class="sbtn" onclick="issueQToken()">🎟️ Get My Token</button>
+  </div>
+</div>
+
+<div class="overlay" id="m-token">
+  <div class="modal">
+    <button class="mcl" onclick="closeM('m-token')">✕</button>
+    <div class="msucc">
+      <div class="mcheck">🎟️</div>
+      <h3>Token Issued!</h3>
+      <p class="ms">You are now in the queue for <strong id="tok-dept">Cardiology</strong>.</p>
+      <div class="tok-box">
+        <small>Token Number</small>
+        <strong id="tok-val">Q-016</strong>
+      </div>
+      <p class="mnote">Est. wait: <strong id="tok-wait">~35 minutes</strong>. You'll receive an SMS 5 minutes before your turn.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══ ANIMATED PLUS SYMBOLS ═══
+(function(){
+  const canvas = document.getElementById('plusCanvas');
+  const colors = ['#1456f5','#7c3aed','#06c0d4','#10b981','#f59e0b','#e8447a','#4f7dff'];
+  const sizes = [18,24,30,36,42];
+  const count = 28;
+  for(let i=0;i<count;i++){
+    const div = document.createElement('div');
+    div.className = 'plus-sym';
+    const size = sizes[Math.floor(Math.random()*sizes.length)];
+    const color = colors[Math.floor(Math.random()*colors.length)];
+    const maxOp = (0.06 + Math.random()*0.09).toFixed(2); // very subtle: 6-15% opacity
+    const left = Math.random()*100;
+    const bottom = Math.random()*100;
+    const dur = 12 + Math.random()*20;
+    const delay = Math.random()*18;
+    div.style.cssText = `left:${left}%;bottom:${bottom}%;--max-op:${maxOp};animation-duration:${dur}s;animation-delay:${delay}s;`;
+    div.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg">
+      <rect x="11" y="2" width="8" height="26" rx="2.5" fill="${color}"/>
+      <rect x="2" y="11" width="26" height="8" rx="2.5" fill="${color}"/>
+    </svg>`;
+    canvas.appendChild(div);
+  }
+})();
+
+// ═══ PROGRESS BAR ═══
+const pages = ['home','doctors','departments','queue','appointments','pharmacy','labs','news'];
+function setProgress(page){
+  const idx = pages.indexOf(page);
+  const pct = idx < 0 ? 0 : Math.round((idx+1)/pages.length*100);
+  document.getElementById('progress-bar').style.width = pct+'%';
+}
+
+// ═══ PAGE NAV ═══
+function goPage(p, dotEl){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  const pg = document.getElementById('page-'+p);
+  if(pg){ pg.classList.add('active'); window.scrollTo({top:0,behavior:'smooth'}); }
+  // nav links
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  const nl = document.getElementById('nl-'+p);
+  if(nl) nl.classList.add('active');
+  // page indicator
+  document.querySelectorAll('.pi-dot').forEach((d,i)=>{
+    d.classList.toggle('active', pages[i]===p);
+  });
+  setProgress(p);
+}
+function navClick(el,p){ goPage(p,null); return false; }
+
+function goPage(p, _){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  const pg = document.getElementById('page-'+p);
+  if(pg){ pg.classList.add('active'); window.scrollTo({top:0,behavior:'smooth'}); }
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  const nl = document.getElementById('nl-'+p);
+  if(nl) nl.classList.add('active');
+  document.querySelectorAll('.pi-dot').forEach((d,i)=>{ d.classList.toggle('active', pages[i]===p); });
+  setProgress(p);
+}
+// page indicator dots
+document.querySelectorAll('.pi-dot').forEach((d,i)=>{
+  d.setAttribute('data-label', pages[i].charAt(0).toUpperCase()+pages[i].slice(1));
+  d.onclick = ()=>goPage(pages[i], null);
+});
+
+// ═══ MODALS ═══
+function openM(id){ document.getElementById(id).classList.add('show'); }
+function closeM(id){ document.getElementById(id).classList.remove('show'); }
+document.querySelectorAll('.overlay').forEach(o=>{ o.addEventListener('click',e=>{ if(e.target===o) o.classList.remove('show'); }); });
+
+// ═══ BOOKING ═══
+let _doc='', _dept='';
+function openBook(doc,dept){
+  _doc=doc; _dept=dept;
+  document.getElementById('m-book-sub').textContent = doc ? `Booking with ${doc} — ${dept}` : `Booking for ${dept}`;
+  document.getElementById('mb-date').min = new Date().toISOString().split('T')[0];
+  openM('m-book');
+}
+function confirmBook(){
+  const name=document.getElementById('mb-name').value.trim();
+  const ph=document.getElementById('mb-ph').value.trim();
+  if(!name){ showToast('⚠️ Please enter your name'); return; }
+  if(!ph){ showToast('⚠️ Please enter your phone number'); return; }
+  closeM('m-book');
+  document.getElementById('tok-num').textContent = 'A-0'+Math.floor(Math.random()*90+10);
+  openM('m-success');
+}
+function submitAppt(){
+  const fn=document.getElementById('fn').value.trim();
+  const ph=document.getElementById('ph').value.trim();
+  const dept=document.getElementById('ap-dept').value;
+  if(!fn){ showToast('⚠️ Please enter your first name'); return; }
+  if(!ph){ showToast('⚠️ Please enter your phone number'); return; }
+  if(!dept){ showToast('⚠️ Please select a department'); return; }
+  document.getElementById('tok-num').textContent = 'S-0'+Math.floor(Math.random()*90+10);
+  openM('m-success');
+}
+
+// ═══ QUEUE ═══
+function issueQToken(){
+  const dept=document.getElementById('q-sel').value;
+  const name=document.getElementById('q-name').value.trim();
+  if(!name){ showToast('⚠️ Please enter your name'); return; }
+  closeM('m-queue');
+  document.getElementById('tok-dept').textContent=dept;
+  document.getElementById('tok-val').textContent='Q-0'+Math.floor(Math.random()*90+10);
+  document.getElementById('tok-wait').textContent='~'+Math.floor(Math.random()*40+10)+' minutes';
+  openM('m-token');
+}
+function checkTok(){
+  const t=prompt('Enter your token number (e.g. Q-012):');
+  if(t){ showToast(`🎟️ Token ${t}: ~${Math.floor(Math.random()*3+1)} patients ahead · ~${Math.floor(Math.random()*20+5)} min wait`); }
+}
+
+// ═══ LAB ═══
+function fetchLab(){
+  const id=document.getElementById('lab-id').value.trim();
+  if(!id){ showToast('⚠️ Please enter your Patient ID'); return; }
+  showToast('🔍 Fetching report for '+id+'...');
+  setTimeout(()=>{
+    document.getElementById('lab-results').style.display='block';
+    document.getElementById('lab-results').scrollIntoView({behavior:'smooth'});
+  },600);
+}
+
+// ═══ PHARMACY ═══
+function handlePresc(input){
+  if(input.files&&input.files[0]){
+    const el=document.getElementById('presc-ok');
+    el.style.display='block';
+    el.textContent='✅ "'+input.files[0].name+'" uploaded! Pharmacy will contact you within 30 minutes.';
+  }
+}
+
+// ═══ TOAST ═══
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// ═══ QUEUE COUNTDOWN ═══
+setInterval(()=>{
+  document.querySelectorAll('[data-min]').forEach(el=>{
+    let m=parseInt(el.getAttribute('data-min'));
+    if(m>1){ m--; el.setAttribute('data-min',m); el.textContent='~'+m+' min'; }
+    else{ el.textContent='Next up ⚡'; }
+  });
+},60000);
+
+// ═══ SET MIN DATE ═══
+(function(){ const t=new Date().toISOString().split('T')[0]; ['ap-date','mb-date'].forEach(id=>{ const e=document.getElementById(id); if(e) e.min=t; }); })();
+
+// ═══ INIT ═══
+setProgress('home');
+</script>
+</body>
+</html>
